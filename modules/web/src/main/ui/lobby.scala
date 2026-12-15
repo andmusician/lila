@@ -15,21 +15,11 @@ object lobby:
       .css("lobby")
       .hrefLangs(lila.ui.LangPath("/"))
 
-  def about(using ctx: Context)(using Translate) =
-    div(cls := "about-side")(
-      ctx.blind.option(h2(trans.site.about())),
-      trans.site.xIsAFreeYLibreOpenSourceChessServer(
-        "Lichess",
-        a(cls := "blue", href := routes.Plan.features)(trans.site.really.txt())
-      ),
-      " ",
-      a(href := "/about")(trans.site.aboutX("Lichess"), "...")
-    )
 
   def aboutLinks(using ctx: Context)(using Translate) =
     div(cls := "lobby__about")(
       ctx.blind.option(h2(trans.site.about())),
-      a(href := "/about")(trans.site.aboutX("Lichess")),
+      a(href := "/about")(trans.site.aboutX("Chess Mentor")),
       a(href := "/faq")(trans.faq.faqAbbreviation()),
       a(href := "/contact")(trans.contact.contact()),
       a(href := "/app")(trans.site.mobileApp()),

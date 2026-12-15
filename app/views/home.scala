@@ -25,7 +25,7 @@ def home(homepage: Homepage)(using ctx: Context) =
     )
     .graph(
       OpenGraph(
-        image = assetFullUrl("logo/lichess-tile-wide.png").some,
+        image = assetFullUrl("logo/chessmentor.svg").some,
         title = "The best free, adless Chess server",
         url = netBaseUrl.into(Url),
         description = trans.site.siteDescription.txt()
@@ -33,7 +33,10 @@ def home(homepage: Homepage)(using ctx: Context) =
     ):
       given Option[UserWithPerfs] = homepage.me
       val donateLink = if netConfig.donationEnabled then lobby.donateLink else frag()
-      val swagLink = lila.recap.Recap.promotedYear.fold(lobby.swagLink)(lobby.recapLink)
+      val swagLink =
+        if netConfig.donationEnabled then
+          lila.recap.Recap.promotedYear.fold(lobby.swagLink)(lobby.recapLink)
+        else frag()
       main(
         cls := List(
           "lobby" -> true,
@@ -64,8 +67,7 @@ def home(homepage: Homepage)(using ctx: Context) =
             )
           ,
           views.clas.ui.lobby(classes),
-          if userTimeline.nonEmpty then views.timeline.lobby(userTimeline)
-          else lobby.about
+          userTimeline.nonEmpty.option(views.timeline.lobby(userTimeline))
         ),
         currentGame
           .map(c => lobby.currentGameInfo(c.pov, c.opponent))

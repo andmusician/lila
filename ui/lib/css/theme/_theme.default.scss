@@ -2,7 +2,7 @@
 // $c-<color-name>: var(--c-<color-name>);
 
 :root {
-  ---site-hue: 37deg;
+  ---site-hue: 217deg;
   --c-bg: hsl(var(---site-hue) 7% 10%);
   --c-bg-box: var(--c-bg);
   --c-bg-high: var(--c-bg);
@@ -46,9 +46,9 @@
   --c-border-page: hsl(0 0% 18%);
   --c-border-tour: color-mix(in oklab, var(--c-border-page) 50%, var(--c-bg-page));
   --c-border-light: hsl(0 0% 40%);
-  --c-primary: hsl(209 79% 56%);
+  --c-primary: hsl(217 80% 60%);
   --c-primary-clear: color-mix(in oklab, var(--c-clearer) 20%, var(--c-primary));
-  --c-secondary: hsl(88 62% 37%);
+  --c-secondary: hsl(217 76% 42%);
   --c-secondary-dim: color-mix(in oklab, var(--c-dimmer) 20%, var(--c-secondary));
   --c-secondary-dimmer: color-mix(in oklab, var(--c-dimmer) 40%, var(--c-secondary));
   --c-link: var(--c-primary);
@@ -58,7 +58,7 @@
   --c-brag: hsl(var(---site-hue) 74% 43%);
   --c-brag-hover: hsl(from var(--c-brag) h 100 70);
   --c-contours: color-mix(in oklab, var(--c-brag) 80%, var(--c-shade));
-  --c-accent: hsl(22 100% 42%);
+  --c-accent: hsl(214 90% 55%);
   --c-accent-dim: color-mix(in oklab, var(--c-dimmer) 20%, var(--c-accent));
   --c-accent-faint: hsl(22 100% 42% / 0.4);
   --c-accent-clear: color-mix(in oklab, var(--c-clearer) 20%, var(--c-accent));

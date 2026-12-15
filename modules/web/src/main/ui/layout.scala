@@ -109,8 +109,8 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
   val noRobots = raw("""<meta content="noindex,nofollow" name="robots">""")
 
   val favicons = raw:
-    s"""<link rel="alternate icon" type="image/png" href="/assets/logo/lichess-favicon-64.png">""" +
-      s"""<link id="favicon" rel="icon" type="image/svg+xml" href="/assets/logo/lichess-favicon.svg">"""
+    s"""<link rel="alternate icon" type="image/svg+xml" href="/assets/logo/chessmentor.svg">""" +
+      s"""<link id="favicon" rel="icon" type="image/svg+xml" href="/assets/logo/chessmentor.svg">"""
 
   def blindModeForm(using ctx: Context) = raw:
     val btnText =
@@ -309,7 +309,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
           a(cls := "site-title", href := langHref("/"), testId("site-title"))(
             if ctx.kid.yes then span(title := trans.site.kidMode.txt(), cls := "kiddo")(":)")
             else ctx.isBot.option(botImage),
-            div(cls := "site-icon", dataIcon := Icon.Logo),
+            img(cls := "site-icon", src := "/assets/logo/chessmentor.svg", alt := "Chess Mentor"),
             div(cls := "site-name")(siteNameFrag)
           ),
           (!isAppealUser).option(
