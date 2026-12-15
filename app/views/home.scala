@@ -32,7 +32,7 @@ def home(homepage: Homepage)(using ctx: Context) =
       )
     ):
       given Option[UserWithPerfs] = homepage.me
-      val donateLink = lobby.donateLink
+      val donateLink = if netConfig.donationEnabled then lobby.donateLink else frag()
       val swagLink = lila.recap.Recap.promotedYear.fold(lobby.swagLink)(lobby.recapLink)
       main(
         cls := List(

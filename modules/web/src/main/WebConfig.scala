@@ -65,7 +65,8 @@ object WebConfig:
     crawlable = c.get[Boolean]("net.crawlable"),
     rateLimit = c.get[RateLimit]("net.ratelimit"),
     email = c.get[EmailAddress]("net.email"),
-    logRequests = c.get[Boolean]("net.http.log")
+    logRequests = c.get[Boolean]("net.http.log"),
+    donationEnabled = c.get[Boolean]("net.donation.enabled")
   )
 
   case class LilaVersion(date: String, commit: String)

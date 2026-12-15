@@ -18,7 +18,7 @@ object page:
   )
   import ui.*
 
-  private val topnav = lila.web.ui.TopNav(helpers)
+  private val topnav = lila.web.ui.TopNav(helpers, netConfig)
 
   private def metaThemeColor(using ctx: Context): Frag =
     raw(s"""<meta name="theme-color" content="${ctx.pref.themeColor}">""")

@@ -6,7 +6,7 @@ import scalalib.model.Days
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class TopNav(helpers: Helpers):
+final class TopNav(helpers: Helpers, netConfig: lila.core.config.NetConfig):
   import helpers.{ *, given }
 
   private def linkTitle(url: String, name: Frag)(using ctx: Context) =
@@ -31,7 +31,7 @@ final class TopNav(helpers: Helpers):
               a(href := langHref(routes.Swiss.home))(trans.swiss.swissTournaments()),
               a(href := langHref(routes.Simul.home))(trans.site.simultaneousExhibitions()),
               hasDgt.option(a(href := routes.DgtCtrl.index)(trans.dgt.dgtBoard())),
-              (ctx.kid.no && !ctx.me.exists(_.isPatron)).option:
+              (netConfig.donationEnabled && ctx.kid.no && !ctx.me.exists(_.isPatron)).option:
                 a(cls := "community-patron mobile-only", href := routes.Plan.index())(trans.patron.donate())
             )
         )
@@ -86,7 +86,7 @@ final class TopNav(helpers: Helpers):
           a(href := routes.Team.home())(trans.team.teams()),
           ctx.kid.no.option(a(href := routes.ForumCateg.index)(trans.site.forum())),
           ctx.kid.no.option(a(href := langHref(routes.Ublog.communityAll()))(trans.site.blog())),
-          (ctx.kid.no && ctx.me.exists(_.isPatron))
+          (netConfig.donationEnabled && ctx.kid.no && ctx.me.exists(_.isPatron))
             .option(a(cls := "community-patron", href := routes.Plan.index())(trans.patron.donate()))
         )
       ),
