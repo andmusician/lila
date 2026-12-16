@@ -21,6 +21,13 @@ final class Env(
 
   private val config = appConfig.get[Mailer.Config]("mailer")
 
+  // Email templates read the site identity from here instead of hardcoding it.
+  Mailer.site.init(
+    name = appConfig.get[String]("net.site.name"),
+    url = appConfig.get[String]("net.base_url"),
+    domain = appConfig.get[String]("net.domain")
+  )
+
   lazy val canSendEmailsSetting = settingStore[Boolean](
     "canSendEmails",
     default = true,
