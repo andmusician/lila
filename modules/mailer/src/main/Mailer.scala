@@ -92,6 +92,22 @@ final class Mailer(
 
 object Mailer:
 
+  /** Site identity used by the email templates.
+    * Initialised once at boot from the `net` config (see Env), so no template
+    * carries a hardcoded domain.
+    */
+  object site:
+    @volatile private var _name = "lichess.org"
+    @volatile private var _url = "https://lichess.org"
+    @volatile private var _domain = "lichess.org"
+    def name: String = _name
+    def url: String = _url
+    def domain: String = _domain
+    private[mailer] def init(name: String, url: String, domain: String): Unit =
+      _name = name
+      _url = url
+      _domain = domain
+
   private val timeout = 5.seconds
 
   case class Retry(times: Int, delay: FiniteDuration = 20.seconds):
@@ -130,9 +146,9 @@ object Mailer:
   object txt:
 
     private def serviceNote(using Translate): String = s"""
-${trans.common_note("https://lichess.org").render}
+${trans.common_note(site.url).render}
 
-${trans.common_contact("https://lichess.org/contact").render}"""
+${trans.common_contact(s"${site.url}/contact").render}"""
 
     def addServiceNote(body: String)(using Translate) = s"""$body
 
@@ -151,14 +167,14 @@ $serviceNote"""
       div(itemprop := "potentialAction", itemscope, itemtype := "http://schema.org/ViewAction")
     def metaName(cont: String) = meta(itemprop := "name", content := cont)
     val publisher = div(itemprop := "publisher", itemscope, itemtype := "http://schema.org/Organization")
-    val noteContact = a(itemprop := "url", href := "https://lichess.org/contact")(
-      span(itemprop := "name")("lichess.org/contact")
+    private def noteContact = a(itemprop := "url", href := s"${site.url}/contact")(
+      span(itemprop := "name")(s"${site.domain}/contact")
     )
 
-    private val noteLink = a(
+    private def noteLink = a(
       itemprop := "url",
-      href := "https://lichess.org/"
-    )(span(itemprop := "name")("lichess.org"))
+      href := s"${site.url}/"
+    )(span(itemprop := "name")(site.domain))
 
     def serviceNote(using Translate) =
       publisher(
@@ -168,7 +184,7 @@ $serviceNote"""
           trans.common_contact(noteContact),
           " ",
           lila.core.i18n.I18nKey.site.readAboutOur(
-            a(href := "https://lichess.org/privacy")(
+            a(href := s"${site.url}/privacy")(
               lila.core.i18n.I18nKey.site.privacyPolicy()
             )
           )

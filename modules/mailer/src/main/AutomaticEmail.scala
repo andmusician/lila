@@ -19,9 +19,9 @@ final class AutomaticEmail(
 
   import Mailer.html.*
 
-  val regards = """Regards,
+  def regards = s"""Regards,
 
-The Lichess team"""
+The ${Mailer.site.name} team"""
 
   def welcomeEmail(user: User, email: EmailAddress)(using Lang): Funit =
     mailer.canSend.so:
@@ -52,7 +52,7 @@ The Lichess team"""
   If you already have an account linked to this email, you can try to log in with it, or reset your password if you forgot it."""
         Mailer.Message(
           to = email,
-          subject = "Could not verify your new Lichess account",
+          subject = s"Could not verify your new ${Mailer.site.name} account",
           text = text,
           htmlBody = standardEmail(text).some
         )
@@ -62,7 +62,7 @@ The Lichess team"""
     mailer.canSend.so:
       mailer.sendOrSkip:
         val text =
-          """Your new Lichess account has already been verified, so you can log in and start playing right away."""
+          s"""Your new ${Mailer.site.name} account has already been verified, so you can log in and start playing right away."""
         Mailer.Message(
           to = email,
           subject = "Your account is verified and ready to use",
@@ -77,7 +77,7 @@ The Lichess team"""
       body = alsoSendAsPrivateMessage(user): _ =>
         s"""Hello,
 
-Thank you for confirming your $title title on Lichess.
+Thank you for confirming your $title title on ${Mailer.site.name}.
 It is now visible on your profile page: ${routeUrl(routes.User.show(user.username))}.
 
 $regards
@@ -87,7 +87,7 @@ $regards
         mailer.sendOrSkip:
           Mailer.Message(
             to = email,
-            subject = s"$title title confirmed on lichess.org",
+            subject = s"$title title confirmed on ${Mailer.site.name}",
             text = Mailer.txt.addServiceNote(body),
             htmlBody = standardEmail(body).some
           )
@@ -99,10 +99,10 @@ $regards
 
   def onBecomeCoach(user: User): Funit =
     sendAsPrivateMessageAndEmail(user)(
-      subject = _ => "Coach profile unlocked on lichess.org",
+      subject = _ => s"Coach profile unlocked on ${Mailer.site.name}",
       body = _ => s"""Hello,
 
-It is our pleasure to welcome you as a Lichess coach.
+It is our pleasure to welcome you as a ${Mailer.site.name} coach.
 Your coach profile awaits you on ${routeUrl(routes.Coach.edit)}.
 
 $regards
@@ -130,7 +130,7 @@ $regards
   def onAppealReply(user: User): Funit =
     val url = routeUrl(routes.Appeal.home)
     sendAsPrivateMessageAndEmail(user)(
-      subject = _ => "Appeal response on lichess.org",
+      subject = _ => s"Appeal response on ${Mailer.site.name}",
       body = _ => s"""Hello,
 
 Your appeal has received a response from the moderation team, to see it click here: $url
@@ -143,7 +143,7 @@ $regards
     val body =
       s"""Hello,
 
-Following your request, the Lichess account "${user.username}" will be deleted in 7 days from now.
+Following your request, the ${Mailer.site.name} account "${user.username}" will be deleted in 7 days from now.
 
 $regards
 """
@@ -152,7 +152,7 @@ $regards
       mailer.sendOrSkip:
         Mailer.Message(
           to = email,
-          subject = "lichess.org account deletion",
+          subject = s"${Mailer.site.name} account deletion",
           text = Mailer.txt.addServiceNote(body),
           htmlBody = standardEmail(body).some
         )
@@ -165,10 +165,10 @@ $regards
         _.foreach: user =>
           alsoSendAsPrivateMessage(user)(
             body = _ =>
-              s"""Thank you for supporting Lichess!
+              s"""Thank you for supporting ${Mailer.site.name}!
 
-Thank you for your donation to Lichess - your patronage directly goes to keeping the site running and new features coming.
-Lichess is entirely funded by user's donations like yours, and we truly appreciate the help we're getting.
+Thank you for your donation to ${Mailer.site.name} - your patronage directly goes to keeping the site running and new features coming.
+${Mailer.site.name} is entirely funded by user's donations like yours, and we truly appreciate the help we're getting.
 As a small token of our thanks, your account now has the awesome Patron wings!"""
           )
 
@@ -180,7 +180,7 @@ As a small token of our thanks, your account now has the awesome Patron wings!""
           alsoSendAsPrivateMessage(user)(
             body = _ =>
               val helpUrl = routeUrl(routes.Cms.help)
-              s"""End of Lichess Patron subscription
+              s"""End of ${Mailer.site.name} Patron subscription
 
 Thank you for your support over the last month.
 We appreciate all donations, being a small team relying entirely on generous donors like you!
@@ -219,7 +219,7 @@ ${routeUrl(routes.Plan.index())}"""
           .so: email =>
             given Lang = userLang(userWithEmail.user)
             val hello =
-              "Hello and thank you for playing correspondence chess on Lichess!"
+              s"Hello and thank you for playing correspondence chess on ${Mailer.site.name}!"
             val disableSettingNotice =
               "You are receiving this email because you have correspondence email notification turned on. You can turn it off in your settings:"
             val disableLink =
