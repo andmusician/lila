@@ -19,6 +19,13 @@ final class Env(
 )(using mode: play.api.Mode, scheduler: Scheduler)(using Executor):
 
   val config = WebConfig.loadFrom(appConfig)
+
+  // Site identity for page metadata; set once, before any page is rendered.
+  lila.ui.SiteMeta.init(
+    name = net.siteName,
+    domain = net.domain.value,
+    baseUrl = net.baseUrl.value
+  )
   export config.pagerDuty as pagerDutyConfig
   export net.baseUrl
 

@@ -29,8 +29,8 @@ Allow: /game/export/gif/thumbnail/
 """
 
   val manifest = Json.obj(
-    "name" -> net.domain,
-    "short_name" -> "Lichess",
+    "name" -> net.siteName,
+    "short_name" -> net.siteName,
     "start_url" -> "/",
     "display" -> "standalone",
     "background_color" -> "#161512",

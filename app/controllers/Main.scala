@@ -61,10 +61,49 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
 
   val robots = Anon:
     Ok:
-      if env.net.crawlable && req.domain == env.net.domain.value && env.mode.isProd
-      then env.web.static.robotsTxt
+      // `isProd` is deliberately not required here: this instance is served from
+      // `sbt run` (Play dev mode) in production, so requiring it would always answer
+      // Disallow: / and leave the whole site uncrawlable. `crawlable` plus an exact
+      // domain match still keep a stray local instance out of search engines.
+      if env.net.crawlable && req.domain == env.net.domain.value
+      then env.web.static.robotsTxt + s"Sitemap: ${env.net.baseUrl.value}/sitemap.xml\n"
       else "User-agent: *\nDisallow: /"
     .publicCache(1.hour)
+
+  val sitemap = Anon:
+    val base = env.net.baseUrl.value
+    val pages = List(
+      "/" -> "daily",
+      "/training" -> "daily",
+      "/broadcast" -> "daily",
+      "/forum" -> "daily",
+      "/blog" -> "daily",
+      "/tournament" -> "daily",
+      "/swiss" -> "daily",
+      "/learn" -> "weekly",
+      "/practice" -> "weekly",
+      "/opening" -> "weekly",
+      "/player" -> "weekly",
+      "/coach" -> "weekly",
+      "/team" -> "weekly",
+      "/video" -> "weekly",
+      "/streamer" -> "weekly",
+      "/simul" -> "weekly",
+      "/about" -> "monthly",
+      "/faq" -> "monthly",
+      "/contact" -> "monthly",
+      "/source" -> "monthly",
+      "/terms-of-service" -> "yearly",
+      "/privacy" -> "yearly"
+    )
+    val urls = pages
+      .map { case (path, freq) =>
+        s"<url><loc>$base$path</loc><changefreq>$freq</changefreq></url>"
+      }
+      .mkString
+    val xml = s"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">$urls</urlset>"""
+    Ok(xml).as("application/xml").publicCache(1.hour)
 
   val manifest = Anon:
     Ok(env.web.static.manifest).publicCache(1.hour)

@@ -26,7 +26,7 @@ def home(homepage: Homepage)(using ctx: Context) =
     .graph(
       OpenGraph(
         image = assetFullUrl("logo/chessmentor.svg").some,
-        title = "The best free, adless Chess server",
+        title = s"${netConfig.siteName} - Free Online Chess",
         url = netBaseUrl.into(Url),
         description = trans.site.siteDescription.txt()
       )
