@@ -111,6 +111,8 @@ export interface Puzzle {
   plays: number;
   initialPly: number;
   themes: ThemeKey[];
+  fen?: FEN;
+  lastMove?: Uci;
 }
 
 export interface PuzzleResult {

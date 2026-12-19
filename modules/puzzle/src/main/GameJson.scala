@@ -45,13 +45,24 @@ final private class GameJson(
         generate(id, plies, true)
 
   private def generate(gameId: GameId, plies: Ply, bc: Boolean): Fu[JsObject] =
-    gameRepo.gameFromSecondary(gameId).orFail(s"Missing puzzle game $gameId!").flatMap { game =>
-      lightUserApi
-        .preloadMany(game.userIds)
-        .inject:
-          if bc then generateBc(game, plies)
-          else generate(game, plies)
+    gameRepo.gameFromSecondary(gameId).flatMap {
+      case Some(game) =>
+        lightUserApi
+          .preloadMany(game.userIds)
+          .inject:
+            if bc then generateBc(game, plies)
+            else generate(game, plies)
+      case None =>
+        // Self-hosted instances can hold puzzles whose source games are absent:
+        // the public puzzle CSV carries no game data. Degrade to a game-less
+        // payload instead of failing the whole puzzle page.
+        fuccess(missingGameJson(gameId))
     }
+
+  // Minimal payload for a puzzle without a stored source game; the client then
+  // rebuilds the initial position from puzzle.fen instead of game.pgn.
+  private def missingGameJson(gameId: GameId): JsObject =
+    Json.obj("id" -> gameId, "rated" -> false, "players" -> Json.arr(), "pgn" -> "")
 
   private def generate(game: Game, plies: Ply): JsObject =
     Json

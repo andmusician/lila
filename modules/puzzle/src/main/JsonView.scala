@@ -58,7 +58,7 @@ final class JsonView(
       puzzleJson <-
         if apiVersion.exists(v => !ApiVersion.puzzleV2(v))
         then bc(puzzle)
-        else apply(puzzle, angle.some, replay)
+        else apply(puzzle, angle.some, replay, withInitialPos = true)
       enginesJson <- myEngines.get(me)
     yield puzzleJson ++ enginesJson
 

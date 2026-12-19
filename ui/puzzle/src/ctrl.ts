@@ -40,7 +40,7 @@ import type {
 } from './interfaces';
 import keyboard from './keyboard';
 import moveTest from './moveTest';
-import { pgnToTree, mergeSolution, nextCorrectMove } from './moveTree';
+import { pgnToTree, fenToTree, mergeSolution, nextCorrectMove } from './moveTree';
 import Report from './report';
 import PuzzleSession from './session';
 import PuzzleStreak from './streak';
@@ -237,7 +237,9 @@ export default class PuzzleCtrl implements CevalHandler {
 
   initiate = (fromData: PuzzleData): void => {
     this.data = fromData;
-    this.tree = makeTree(pgnToTree(this.data.game.pgn.split(' ')));
+    this.tree = this.data.game.pgn
+      ? makeTree(pgnToTree(this.data.game.pgn.split(' ')))
+      : makeTree(fenToTree(this.data.puzzle));
     const initialPath = treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
     this.mode = 'play';
     this.next = defer();

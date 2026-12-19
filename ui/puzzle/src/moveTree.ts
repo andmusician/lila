@@ -10,6 +10,8 @@ import { completeNode } from 'lib/tree/node';
 import { type TreeWrapper, path as pathOps } from 'lib/tree/tree';
 import type { TreeNode, TreePath } from 'lib/tree/types';
 
+import type { Puzzle } from './interfaces';
+
 import type PuzzleCtrl from './ctrl';
 
 export function pgnToTree(pgn: San[]): TreeNode {
@@ -27,6 +29,17 @@ export function pgnToTree(pgn: San[]): TreeNode {
     current = nextNode;
   });
   return root;
+}
+
+// Tree for a puzzle whose source game is not stored: a single node holding the
+// position to solve (the server sends it as puzzle.fen). The path of a one-node
+// tree is the root id, which is '', so it behaves like pgnToTree's root.
+export function fenToTree(puzzle: Puzzle): TreeNode {
+  return completeNode('standard')({
+    ply: puzzle.initialPly + 1,
+    fen: puzzle.fen!,
+    children: [],
+  });
 }
 
 export function mergeSolution(root: TreeWrapper, initialPath: TreePath, solution: Uci[], pov: Color): void {
